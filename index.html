@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"assets/032e424b-f806-4ed4-b11f-b3f00d565dcd.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"assets/dddc01a4-4622-4430-a0bb-0d5ca3bf694e.js"};</script>
+<script src="assets/5a08da25-de55-4bae-a123-09ba557d24c4.js"></script>
+</head>
+<body>
+
+<x-dc>
+<helmet>
+  <title>ICOM Creative Council — Connect to Grow</title>
+  <style>/* Albert Sans — ICOM's brand typeface (Google Fonts, OFL). Variable 100–900, roman + italic. Fallback per guidelines: Arial. */
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/e354d402-65b6-4edd-9f53-fdeeda535b77.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/26aeb453-6514-444c-82d2-61f7a0499da1.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("assets/a93188ed-ab5d-48e5-8ded-d712d0874b45.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("assets/1bf75c09-3764-4e45-af72-f699be97a029.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+  <style>/* ICOM colour tokens. Base values are verbatim from Brand Guidelines (29-05-2025), p.7.
+   Values marked "derived" are not in the guidelines — they are computed from brand colours for UI states. */
+:root{
+/* Primary */
+--icom-ultramarine:#271D7A; /* PMS 2372 · RGB 39,29,122 · CMYK 99,97,0,15 */
+--icom-orange:#FC4D0F;      /* PMS 1655 · RGB 252,77,15 · CMYK 0,77,100,0 */
+/* Neutrals */
+--icom-white:#FFFFFF;
+--icom-black:#000000;
+--icom-grey-light:#DADADA;  /* CMYK 0,0,0,20 */
+--icom-grey-mid:#878787;    /* CMYK 0,0,0,60 */
+--icom-grey-dark:#575756;   /* CMYK 0,0,0,80 */
+/* Observed in guidelines diagrams (logo safe-area bars, p.6) */
+--icom-ultramarine-tint:#D4D2E4;
+/* Derived (UI states) */
+--icom-ultramarine-deep:color-mix(in oklab,var(--icom-ultramarine) 80%,black);
+--icom-ultramarine-wash:color-mix(in oklab,var(--icom-ultramarine) 6%,white);
+--icom-orange-deep:color-mix(in oklab,var(--icom-orange) 85%,black);
+--icom-orange-wash:color-mix(in oklab,var(--icom-orange) 10%,white);
+
+/* Semantic — surfaces */
+--surface-page:var(--icom-white);
+--surface-brand:var(--icom-ultramarine);
+--surface-accent:var(--icom-orange);
+--surface-inverse:var(--icom-black);
+--surface-muted:var(--icom-grey-light);
+--surface-subtle:var(--icom-ultramarine-wash);
+--surface-card:var(--icom-white);
+/* Semantic — text */
+--text-primary:var(--icom-ultramarine);   /* body + headings on white, as in the guidelines */
+--text-neutral:var(--icom-black);
+--text-secondary:var(--icom-grey-dark);
+--text-tertiary:var(--icom-grey-mid);
+--text-accent:var(--icom-orange);
+--text-on-brand:var(--icom-white);
+--text-on-accent:var(--icom-white);
+--text-link:var(--icom-ultramarine);
+--text-link-hover:var(--icom-orange);
+/* Semantic — lines */
+--border-subtle:var(--icom-grey-light);
+--border-strong:var(--icom-ultramarine);
+--border-diagram:var(--icom-ultramarine);
+/* Semantic — interactive */
+--action-primary:var(--icom-ultramarine);
+--action-primary-hover:var(--icom-ultramarine-deep);
+--action-accent:var(--icom-orange);
+--action-accent-hover:var(--icom-orange-deep);
+--focus-ring:var(--icom-orange);
+/* Semantic — feedback (brand defines no status palette; orange signals attention) */
+--feedback-attention:var(--icom-orange);
+--feedback-attention-bg:var(--icom-orange-wash);
+--feedback-info:var(--icom-ultramarine);
+--feedback-info-bg:var(--icom-ultramarine-wash);
+}
+</style>
+  <style>/* ICOM typography. One family: Albert Sans, all weights 100–900 + italics allowed. Fallback: Arial.
+   Deck sizes are verbatim from the guidelines deck (1920×1080 canvas). UI sizes are a proportional web scale. */
+:root{
+--font-sans:"Albert Sans",Arial,sans-serif;
+--font-display:"Albert Sans",Arial,sans-serif;
+--font-body:"Albert Sans",Arial,sans-serif;
+
+--weight-thin:100;--weight-extralight:200;--weight-light:300;--weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;--weight-extrabold:800;--weight-black:900;
+
+/* Deck scale (px @ 1920×1080) */
+--deck-cover:120px;      /* cover + closing headline, ExtraBold, lh 133px */
+--deck-statement:100px;  /* "Connect to Grow" tagline statement, Bold */
+--deck-title:90px;       /* slide title, ExtraBold */
+--deck-subhead:30px;     /* sub-section heading, ExtraBold */
+--deck-quote:30px;       /* core-statement line, Regular */
+--deck-body:20px;        /* body copy, Regular, lh 24px */
+--deck-footer:18px;      /* footer tagline, Bold */
+--deck-caption:15px;     /* diagram labels, links */
+--deck-rail:14px;        /* vertical core-statement rail */
+
+/* UI scale */
+--text-display:64px;
+--text-h1:48px;
+--text-h2:32px;
+--text-h3:24px;
+--text-lead:20px;
+--text-body:16px;
+--text-small:14px;
+--text-caption:12px;
+
+--leading-tight:1.1;   /* headlines (120/133) */
+--leading-body:1.2;    /* body (20/24) — guidelines setting */
+--leading-relaxed:1.45;/* long-form web reading */
+--tracking-tight:-0.01em;
+--tracking-normal:0;
+
+/* Semantic roles */
+--type-headline-weight:var(--weight-extrabold);
+--type-statement-weight:var(--weight-bold);
+--type-body-weight:var(--weight-regular);
+--type-emphasis-weight:var(--weight-bold);
+}
+</style>
+  <style>/* Spacing, layout, radii, borders, elevation. */
+:root{
+--space-0:0;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;
+
+/* Deck grid (px @ 1920×1080), measured from the guidelines */
+--deck-w:1920px;--deck-h:1080px;
+--deck-margin-left:165px;     /* title + body left edge */
+--deck-margin-cover:295px;    /* cover/closing headline left edge */
+--deck-margin-right:100px;    /* footer right edge = 1820 */
+--deck-rail-x:96px;           /* vertical rail text column */
+--deck-logo-top:53px;--deck-logo-left:104px;--deck-logo-h:49px;
+--deck-title-top:170px;       /* title cap-top; baseline 261 */
+--deck-body-top:340px;        /* body first line (baseline 358) */
+--deck-col-split:790px;       /* right column start for statements */
+--deck-panel-x:820px;         /* right-bleed colour/logo panels */
+--deck-footer-bottom:64px;
+
+/* Radii — the brand is square-cornered; the only round form is the dot */
+--radius-none:0;
+--radius-sm:2px;
+--radius-dot:9999px;
+
+/* Borders */
+--border-width:1px;
+--border-width-strong:2px;
+--border-dashed:1px dashed var(--icom-ultramarine); /* spec/diagram frames, p.6 */
+
+/* Elevation — the brand is flat. Use only for floating UI (menus, dialogs, toasts). */
+--shadow-none:none;
+--shadow-float:0 8px 24px rgba(39,29,122,.16),0 1px 2px rgba(39,29,122,.12);
+--shadow-overlay:0 24px 64px rgba(39,29,122,.24);
+--scrim:rgba(39,29,122,.56);
+
+/* Motion — none specified; keep it quick and plain */
+--ease-standard:cubic-bezier(.2,0,0,1); /* @kind other */
+--duration-fast:120ms; /* @kind other */
+--duration-base:200ms; /* @kind other */
+
+--control-h-sm:32px;--control-h-md:40px;--control-h-lg:48px;
+--logo-min-digital:35px;   /* minimum logo height on screen */
+--logo-min-print:6mm; /* @kind spacing */
+}
+</style>
+  <style>/* Minimal element defaults so consumers get brand type + link colours out of the box. */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;font-family:var(--font-body);font-weight:var(--weight-regular);font-size:var(--text-body);line-height:var(--leading-body);color:var(--text-primary);background:var(--surface-page)}
+a{color:var(--text-link);text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{color:var(--text-link-hover)}
+::selection{background:var(--icom-orange);color:var(--icom-white)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+</style>
+  <style>/**/
+/* Albert Sans — ICOM's brand typeface (Google Fonts, OFL). Variable 100–900, roman + italic. Fallback per guidelines: Arial. */
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/e354d402-65b6-4edd-9f53-fdeeda535b77.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/26aeb453-6514-444c-82d2-61f7a0499da1.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("assets/a93188ed-ab5d-48e5-8ded-d712d0874b45.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("assets/1bf75c09-3764-4e45-af72-f699be97a029.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/**/
+/**/
+/* ICOM colour tokens. Base values are verbatim from Brand Guidelines (29-05-2025), p.7.
+   Values marked "derived" are not in the guidelines — they are computed from brand colours for UI states. */
+:root{
+/* Primary */
+--icom-ultramarine:#271D7A; /* PMS 2372 · RGB 39,29,122 · CMYK 99,97,0,15 */
+--icom-orange:#FC4D0F;      /* PMS 1655 · RGB 252,77,15 · CMYK 0,77,100,0 */
+/* Neutrals */
+--icom-white:#FFFFFF;
+--icom-black:#000000;
+--icom-grey-light:#DADADA;  /* CMYK 0,0,0,20 */
+--icom-grey-mid:#878787;    /* CMYK 0,0,0,60 */
+--icom-grey-dark:#575756;   /* CMYK 0,0,0,80 */
+/* Observed in guidelines diagrams (logo safe-area bars, p.6) */
+--icom-ultramarine-tint:#D4D2E4;
+/* Derived (UI states) */
+--icom-ultramarine-deep:color-mix(in oklab,var(--icom-ultramarine) 80%,black);
+--icom-ultramarine-wash:color-mix(in oklab,var(--icom-ultramarine) 6%,white);
+--icom-orange-deep:color-mix(in oklab,var(--icom-orange) 85%,black);
+--icom-orange-wash:color-mix(in oklab,var(--icom-orange) 10%,white);
+
+/* Semantic — surfaces */
+--surface-page:var(--icom-white);
+--surface-brand:var(--icom-ultramarine);
+--surface-accent:var(--icom-orange);
+--surface-inverse:var(--icom-black);
+--surface-muted:var(--icom-grey-light);
+--surface-subtle:var(--icom-ultramarine-wash);
+--surface-card:var(--icom-white);
+/* Semantic — text */
+--text-primary:var(--icom-ultramarine);   /* body + headings on white, as in the guidelines */
+--text-neutral:var(--icom-black);
+--text-secondary:var(--icom-grey-dark);
+--text-tertiary:var(--icom-grey-mid);
+--text-accent:var(--icom-orange);
+--text-on-brand:var(--icom-white);
+--text-on-accent:var(--icom-white);
+--text-link:var(--icom-ultramarine);
+--text-link-hover:var(--icom-orange);
+/* Semantic — lines */
+--border-subtle:var(--icom-grey-light);
+--border-strong:var(--icom-ultramarine);
+--border-diagram:var(--icom-ultramarine);
+/* Semantic — interactive */
+--action-primary:var(--icom-ultramarine);
+--action-primary-hover:var(--icom-ultramarine-deep);
+--action-accent:var(--icom-orange);
+--action-accent-hover:var(--icom-orange-deep);
+--focus-ring:var(--icom-orange);
+/* Semantic — feedback (brand defines no status palette; orange signals attention) */
+--feedback-attention:var(--icom-orange);
+--feedback-attention-bg:var(--icom-orange-wash);
+--feedback-info:var(--icom-ultramarine);
+--feedback-info-bg:var(--icom-ultramarine-wash);
+}
+
+/**/
+/**/
+/* ICOM typography. One family: Albert Sans, all weights 100–900 + italics allowed. Fallback: Arial.
+   Deck sizes are verbatim from the guidelines deck (1920×1080 canvas). UI sizes are a proportional web scale. */
+:root{
+--font-sans:"Albert Sans",Arial,sans-serif;
+--font-display:"Albert Sans",Arial,sans-serif;
+--font-body:"Albert Sans",Arial,sans-serif;
+
+--weight-thin:100;--weight-extralight:200;--weight-light:300;--weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;--weight-extrabold:800;--weight-black:900;
+
+/* Deck scale (px @ 1920×1080) */
+--deck-cover:120px;      /* cover + closing headline, ExtraBold, lh 133px */
+--deck-statement:100px;  /* "Connect to Grow" tagline statement, Bold */
+--deck-title:90px;       /* slide title, ExtraBold */
+--deck-subhead:30px;     /* sub-section heading, ExtraBold */
+--deck-quote:30px;       /* core-statement line, Regular */
+--deck-body:20px;        /* body copy, Regular, lh 24px */
+--deck-footer:18px;      /* footer tagline, Bold */
+--deck-caption:15px;     /* diagram labels, links */
+--deck-rail:14px;        /* vertical core-statement rail */
+
+/* UI scale */
+--text-display:64px;
+--text-h1:48px;
+--text-h2:32px;
+--text-h3:24px;
+--text-lead:20px;
+--text-body:16px;
+--text-small:14px;
+--text-caption:12px;
+
+--leading-tight:1.1;   /* headlines (120/133) */
+--leading-body:1.2;    /* body (20/24) — guidelines setting */
+--leading-relaxed:1.45;/* long-form web reading */
+--tracking-tight:-0.01em;
+--tracking-normal:0;
+
+/* Semantic roles */
+--type-headline-weight:var(--weight-extrabold);
+--type-statement-weight:var(--weight-bold);
+--type-body-weight:var(--weight-regular);
+--type-emphasis-weight:var(--weight-bold);
+}
+
+/**/
+/**/
+/* Spacing, layout, radii, borders, elevation. */
+:root{
+--space-0:0;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;--space-10:128px;
+
+/* Deck grid (px @ 1920×1080), measured from the guidelines */
+--deck-w:1920px;--deck-h:1080px;
+--deck-margin-left:165px;     /* title + body left edge */
+--deck-margin-cover:295px;    /* cover/closing headline left edge */
+--deck-margin-right:100px;    /* footer right edge = 1820 */
+--deck-rail-x:96px;           /* vertical rail text column */
+--deck-logo-top:53px;--deck-logo-left:104px;--deck-logo-h:49px;
+--deck-title-top:170px;       /* title cap-top; baseline 261 */
+--deck-body-top:340px;        /* body first line (baseline 358) */
+--deck-col-split:790px;       /* right column start for statements */
+--deck-panel-x:820px;         /* right-bleed colour/logo panels */
+--deck-footer-bottom:64px;
+
+/* Radii — the brand is square-cornered; the only round form is the dot */
+--radius-none:0;
+--radius-sm:2px;
+--radius-dot:9999px;
+
+/* Borders */
+--border-width:1px;
+--border-width-strong:2px;
+--border-dashed:1px dashed var(--icom-ultramarine); /* spec/diagram frames, p.6 */
+
+/* Elevation — the brand is flat. Use only for floating UI (menus, dialogs, toasts). */
+--shadow-none:none;
+--shadow-float:0 8px 24px rgba(39,29,122,.16),0 1px 2px rgba(39,29,122,.12);
+--shadow-overlay:0 24px 64px rgba(39,29,122,.24);
+--scrim:rgba(39,29,122,.56);
+
+/* Motion — none specified; keep it quick and plain */
+--ease-standard:cubic-bezier(.2,0,0,1); /* @kind other */
+--duration-fast:120ms; /* @kind other */
+--duration-base:200ms; /* @kind other */
+
+--control-h-sm:32px;--control-h-md:40px;--control-h-lg:48px;
+--logo-min-digital:35px;   /* minimum logo height on screen */
+--logo-min-print:6mm; /* @kind spacing */
+}
+
+/**/
+/**/
+/* Minimal element defaults so consumers get brand type + link colours out of the box. */
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;font-family:var(--font-body);font-weight:var(--weight-regular);font-size:var(--text-body);line-height:var(--leading-body);color:var(--text-primary);background:var(--surface-page)}
+a{color:var(--text-link);text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+a:hover{color:var(--text-link-hover)}
+::selection{background:var(--icom-orange);color:var(--icom-white)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+/**/
+</style>
+  <script src="assets/d62683d1-b18b-4650-aa49-5ca3565a7009.js"></script>
+  <script src="assets/0d0b317f-dc01-4d20-9577-01b26c8e014c.js"></script>
+  <style>
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#fff;overflow-x:clip}
+    a{color:var(--icom-ultramarine)}
+    a:hover{color:var(--icom-orange)}
+    :focus-visible{outline:2px solid var(--icom-orange);outline-offset:3px}
+    @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+  </style>
+</helmet>
+<!--
+  PLACEHOLDERS — replace these before launch
+  1. Group photo ............ <image-slot id="group-photo">  (drop the file onto the slot, or set its src attribute)
+  2. Video posters .......... <image-slot id="video-poster-1|2|3">
+  3. Video sources .......... VIDEOS list at the top of the logic class, or video1–video3 in the Tweaks panel (YouTube, Vimeo or .mp4 URL)
+  4. Card 1 ................. Facundo — [AGENCY, COUNTRY]
+  5. Card 2 ................. Michael, DNA and Stone — [COUNTRY]
+  6. Card 3 ................. [MEMBER NAME], [AGENCY, COUNTRY], [PULL-QUOTE]
+  7. Contact details ........ contact name(s), email, website / ICOM link, LinkedIn (section #contact)
+  8. Contact email (mailto) . CONTACT_EMAIL in the logic class, or email in the Tweaks panel
+  9. Contact form backend ... onSubmit in the logic class (not wired)
+  10. Social links .......... Instagram / Facebook / LinkedIn hrefs in the footer
+  Logo: the real ICOM network artwork from the design system is used (nav + footer).
+-->
+<div style="position:relative">
+
+
+<main>
+  <section id="top" data-screen-label="01 Hero" aria-labelledby="hero-title" style="background:#fff;color:var(--icom-ultramarine)">
+    <div style="max-width:1320px;margin:0 auto;padding:clamp(48px,7vw,104px) clamp(20px,6vw,112px) clamp(36px,4.4vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 40px">
+      <h1 id="hero-title" style="margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(16px,2.6vw,40px)">
+        <img src="assets/ea6ba683-9033-4f93-bf14-0271f5997fe7.svg" alt="ICOM network" style="display:block;height:clamp(64px,11vw,168px);width:auto">
+        <span aria-hidden="true" style="width:2px;align-self:stretch;min-height:clamp(52px,9vw,136px);background:var(--icom-ultramarine)"></span>
+        <span style="font-weight:800;font-size:clamp(27px,4.6vw,70px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase"><span style="display:block">Creative</span><span style="display:block">Council</span></span>
+      </h1>
+    </div>
+    <div style="position:relative;width:100%;aspect-ratio:2/1;min-height:320px;overflow:hidden;background:#111">
+      <div data-parallax="0.08" style="position:absolute;left:0;right:0;top:-6%;height:112%;will-change:transform">
+        <img src="assets/e6a19d7e-cb94-405d-b832-3cbda96c5e32.jpg" alt="Members of the ICOM Creative Council standing together on a lawn, smiling at the camera" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 80%">
+      </div>
+    </div>
+  </section>
+
+  <section id="about" tabindex="-1" data-screen-label="02 About" aria-labelledby="about-title" style="position:relative;outline:none;padding:clamp(96px,12vw,176px) clamp(20px,6vw,112px) clamp(80px,10vw,144px)">
+    <img src="assets/ae44e162-3e67-4794-8e03-bc6e6b056a8a.svg" alt="" aria-hidden="true" style="position:absolute;top:clamp(40px,6vw,96px);right:clamp(20px,6vw,112px);width:clamp(64px,8vw,120px);height:auto">
+    <div style="max-width:1320px;margin:0 auto">
+      <h2 id="about-title" data-reveal="" style="margin:0;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--icom-ultramarine)">
+        <span aria-hidden="true" style="position: relative; display: inline-block; flex: 0 0 auto; width: 20px; height: 20px;"><span style="position: absolute; left: 0px; right: 0px; top: 8px; height: 4px; background: var(--icom-orange);"></span><span style="position: absolute; top: 0px; bottom: 0px; left: 8px; width: 4px; background: var(--icom-orange);"></span></span>ICOM Creative Council</h2>
+      <p data-reveal="" style="margin:clamp(28px,3vw,44px) 0 0;max-width:19em;font-size:clamp(30px,4.3vw,66px);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--icom-ultramarine);text-wrap:balance">The ICOM Creative Council is a collective of creative leaders from our network agencies, united to support, educate, and inspire one another.</p>
+      <div data-reveal="" style="margin-top:clamp(56px,7vw,112px);padding-top:clamp(28px,3vw,40px);border-top:1px solid var(--icom-grey-light);display:flex;flex-wrap:wrap;gap:20px 64px">
+        <h3 style="flex:0 0 260px;margin:0;font-size:clamp(22px,2vw,30px);font-weight:800;line-height:1.1;color:var(--icom-ultramarine)">Our mission</h3>
+        <p style="flex:1 1 420px;max-width:760px;margin:0;font-size:clamp(19px,1.6vw,24px);line-height:1.45;color:var(--icom-grey-dark);text-wrap:pretty">Our mission is to encourage each other’s professional growth and, by combining our resources, achieve the highest levels of creative excellence, while never forgetting to have fun in the process.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="03 Why it exists" aria-labelledby="why-title" style="background:var(--icom-orange);color:var(--icom-ultramarine);padding:clamp(88px,11vw,168px) clamp(20px,6vw,112px)">
+    <div style="max-width:1320px;margin:0 auto">
+      
+      <p data-reveal="" style="margin:clamp(28px,3vw,44px) 0 0;max-width:10em;font-size:clamp(46px,7.8vw,132px);font-weight:800;line-height:.9;letter-spacing:-.035em;text-transform:uppercase">Being a creative leader is challenging.</p>
+      <p data-reveal="" style="margin:clamp(40px,5vw,72px) 0 0 auto;max-width:20em;padding-top:clamp(20px,2.4vw,32px);border-top:3px solid #fff;font-size:clamp(28px,3.2vw,50px);font-weight:800;line-height:1.08;letter-spacing:-.02em;color:#fff;text-wrap:balance">The Council brings together senior creative leaders who understand ongoing challenges in our industry and are always willing to help and share experiences.</p>
+    </div>
+  </section>
+
+  <section id="benefits" tabindex="-1" data-screen-label="05 Benefits" aria-labelledby="benefits-title" style="position:relative;outline:none;padding:clamp(80px,10vw,144px) clamp(20px,6vw,112px) clamp(96px,12vw,160px)">
+    <img src="assets/ae44e162-3e67-4794-8e03-bc6e6b056a8a.svg" alt="" aria-hidden="true" style="position:absolute;top:clamp(80px,10vw,144px);right:clamp(20px,6vw,112px);width:clamp(64px,8vw,120px);height:auto">
+    <div style="max-width:1320px;margin:0 auto">
+      <h2 id="benefits-title" data-reveal="" style="margin:0;font-size:clamp(50px,8.6vw,140px);font-weight:800;line-height:.86;letter-spacing:-.035em;text-transform:uppercase;color:var(--icom-ultramarine)">
+        <span style="display:block">Member</span>
+        <span style="display:block">benefits</span>
+      </h2>
+      <ol sc-camel-on-mouse-move="{{ bMove }}" sc-camel-on-mouse-leave="{{ bOut }}" style="list-style:none;margin:clamp(56px,7vw,104px) 0 0;padding:0;color:var(--icom-ultramarine)">
+        <li data-reveal="" sc-camel-on-mouse-enter="{{ bIn1 }}" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px clamp(24px,4vw,64px);padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--icom-grey-light)">
+          <div style="flex:0 0 84px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800">01<span aria-hidden="true" style="position:relative;display:inline-block;flex:none;width:18px;height:18px"><span style="position:absolute;left:0;right:0;top:7px;height:4px;background:var(--icom-orange)"></span><span style="position:absolute;top:0;bottom:0;left:7px;width:4px;background:var(--icom-orange)"></span></span></div>
+          <h3 style="flex:1 1 300px;margin:0;font-size:clamp(28px,3.2vw,48px);font-weight:800;line-height:1;letter-spacing:-.02em">We learn from the best.</h3>
+          <div style="flex:1 1 380px;max-width:560px;display:flex;flex-direction:column;gap:16px">
+            <p style="margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:var(--icom-grey-dark);text-wrap:pretty">Award-winning CMO Fernando Machado is our mentor, and we run annual workshops on:</p>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:16px;font-weight:700;color:var(--icom-ultramarine)">
+              <li>- Creative criteria</li>
+              <li>- Brand positioning</li>
+              <li>- Brief writing</li>
+              <li>- Bold ideas</li>
+              <li>- Craft and execution</li>
+              <li>- Judging ideas</li>
+              <li>- Client partnerships</li>
+            </ul>
+          </div>
+        </li>
+        <li data-reveal="" sc-camel-on-mouse-enter="{{ bIn2 }}" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px clamp(24px,4vw,64px);padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--icom-grey-light)">
+          <div style="flex:0 0 84px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800">02<span aria-hidden="true" style="position:relative;display:inline-block;flex:none;width:18px;height:18px"><span style="position:absolute;left:0;right:0;top:7px;height:4px;background:var(--icom-orange)"></span><span style="position:absolute;top:0;bottom:0;left:7px;width:4px;background:var(--icom-orange)"></span></span></div>
+          <h3 style="flex:1 1 300px;margin:0;font-size:clamp(28px,3.2vw,48px);font-weight:800;line-height:1;letter-spacing:-.02em">We sharpen our work.</h3>
+          <p style="flex:1 1 380px;max-width:560px;margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:var(--icom-grey-dark);text-wrap:pretty">We consult on festival entries: which idea, which category, how to build the case video. We know how the big creative shows are judged, and we use that knowledge to help each other.</p>
+        </li>
+        <li data-reveal="" sc-camel-on-mouse-enter="{{ bIn3 }}" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px clamp(24px,4vw,64px);padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--icom-grey-light)">
+          <div style="flex:0 0 84px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800">03<span aria-hidden="true" style="position:relative;display:inline-block;flex:none;width:18px;height:18px"><span style="position:absolute;left:0;right:0;top:7px;height:4px;background:var(--icom-orange)"></span><span style="position:absolute;top:0;bottom:0;left:7px;width:4px;background:var(--icom-orange)"></span></span></div>
+          <h3 style="flex:1 1 300px;margin:0;font-size:clamp(28px,3.2vw,48px);font-weight:800;line-height:1;letter-spacing:-.02em">We inspire one another.</h3>
+          <p style="flex:1 1 380px;max-width:560px;margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:var(--icom-grey-dark);text-wrap:pretty">We host high-profile guests from the creative industry every month, learning from their experience and hearing behind-the-scenes stories.</p>
+        </li>
+        <li data-reveal="" sc-camel-on-mouse-enter="{{ bIn4 }}" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px clamp(24px,4vw,64px);padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--icom-grey-light)">
+          <div style="flex:0 0 84px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800">04<span aria-hidden="true" style="position:relative;display:inline-block;flex:none;width:18px;height:18px"><span style="position:absolute;left:0;right:0;top:7px;height:4px;background:var(--icom-orange)"></span><span style="position:absolute;top:0;bottom:0;left:7px;width:4px;background:var(--icom-orange)"></span></span></div>
+          <h3 style="flex:1 1 300px;margin:0;font-size:clamp(28px,3.2vw,48px);font-weight:800;line-height:1;letter-spacing:-.02em">We combine resources.</h3>
+          <p style="flex:1 1 380px;max-width:560px;margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:var(--icom-grey-dark);text-wrap:pretty">We support fellow creative directors by coming together to find the best possible solutions and collaboration opportunities when needed.</p>
+        </li>
+        <li data-reveal="" sc-camel-on-mouse-enter="{{ bIn5 }}" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px clamp(24px,4vw,64px);padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--icom-grey-light)">
+          <div style="flex:0 0 84px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800">05<span aria-hidden="true" style="position:relative;display:inline-block;flex:none;width:18px;height:18px"><span style="position:absolute;left:0;right:0;top:7px;height:4px;background:var(--icom-orange)"></span><span style="position:absolute;top:0;bottom:0;left:7px;width:4px;background:var(--icom-orange)"></span></span></div>
+          <h3 style="flex:1 1 300px;margin:0;font-size:clamp(28px,3.2vw,48px);font-weight:800;line-height:1;letter-spacing:-.02em">We share network benefits.</h3>
+          <p style="flex:1 1 380px;max-width:560px;margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:var(--icom-grey-dark);text-wrap:pretty">Members get a special price on Lovethework.com, the Cannes Lions archive with every past winner, stage talks and current trends.</p>
+        </li>
+        <li data-reveal="" sc-camel-on-mouse-enter="{{ bIn6 }}" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:16px clamp(24px,4vw,64px);padding:clamp(28px,3.4vw,48px) 0;border-top:1px solid var(--icom-grey-light);border-bottom:1px solid var(--icom-grey-light)">
+          <div style="flex:0 0 84px;display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800">06<span aria-hidden="true" style="position:relative;display:inline-block;flex:none;width:18px;height:18px"><span style="position:absolute;left:0;right:0;top:7px;height:4px;background:var(--icom-orange)"></span><span style="position:absolute;top:0;bottom:0;left:7px;width:4px;background:var(--icom-orange)"></span></span></div>
+          <h3 style="flex:1 1 300px;margin:0;font-size:clamp(28px,3.2vw,48px);font-weight:800;line-height:1;letter-spacing:-.02em">We are full of surprises.</h3>
+          <p style="flex:1 1 380px;max-width:560px;margin:0;font-size:clamp(17px,1.35vw,20px);line-height:1.45;color:var(--icom-grey-dark);text-wrap:pretty">We recently gave the most active creative director from Hungary a free Cannes Lions pass just for actively using Lovethework.com. Now he’s going to Cannes.</p>
+        </li>
+      </ol>
+    </div>
+    <div ref="{{ followRef }}" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:40;width:clamp(220px,22vw,340px);aspect-ratio:4/5;pointer-events:none;overflow:hidden;background:var(--icom-ultramarine);opacity:{{ bOpacity }};transform:translate3d(-9999px,0,0);transition:opacity 180ms cubic-bezier(.2,0,0,1)">
+      <div style="position:absolute;inset:0;opacity:{{ bO1 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="assets/ecfc1ccb-a013-4b9e-acbe-af476c22ee88.jpg" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+      <div style="position:absolute;inset:0;opacity:{{ bO2 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px"><span style="padding:4px 10px;border:1px dashed var(--icom-orange);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em">[Photo 02]</span></div></div>
+      <div style="position:absolute;inset:0;opacity:{{ bO3 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="assets/1f7263bc-faca-443c-9369-63709fe0156d.png" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+      <div style="position:absolute;inset:0;opacity:{{ bO4 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px"><span style="padding:4px 10px;border:1px dashed var(--icom-orange);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em">[Photo 04]</span></div></div>
+      <div style="position:absolute;inset:0;opacity:{{ bO5 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="assets/f3069ca7-24ee-4a8c-9ef1-2fc1c65481a0.png" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+      <div style="position:absolute;inset:0;opacity:{{ bO6 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="assets/0398199d-114b-4f6a-aacf-ff2009f1a4e4.png" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+    </div>
+  </section>
+
+  <section id="agenda" tabindex="-1" data-screen-label="07 Agenda" aria-labelledby="agenda-title" style="outline:none;background:#fff;color:var(--icom-ultramarine);padding:clamp(88px,11vw,160px) clamp(20px,6vw,112px)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h2 id="agenda-title" data-reveal="" style="margin:0;font-size:clamp(50px,8.6vw,140px);font-weight:800;line-height:.86;letter-spacing:-.035em;text-transform:uppercase;color:var(--icom-ultramarine)"><span style="display:block;color:var(--icom-orange)">2027</span><span style="display:block">Agenda</span></h2>
+      <ol data-reveal="" style="list-style:none;margin:clamp(48px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:2px">
+        <li style="background:var(--icom-ultramarine);color:#fff;padding:24px;min-height:clamp(220px,20vw,280px);display:flex;flex-direction:column;gap:12px">
+          <time style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">January</span><span style="font-size:clamp(56px,5.6vw,88px);font-weight:800;line-height:.85;letter-spacing:-.04em;color:var(--icom-orange)">15</span></time>
+          <h3 style="margin:auto 0 0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.25;text-wrap:pretty">Inspirational session on Zoom with W+K creative director</h3>
+        </li>
+        <li style="background:var(--icom-ultramarine);color:#fff;padding:24px;min-height:clamp(220px,20vw,280px);display:flex;flex-direction:column;gap:12px">
+          <time style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">February</span><span style="font-size:clamp(56px,5.6vw,88px);font-weight:800;line-height:.85;letter-spacing:-.04em;color:var(--icom-orange)">15</span></time>
+          <h3 style="margin:auto 0 0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.25;text-wrap:pretty">Inspirational session on Zoom with Rethink creative director</h3>
+        </li>
+        <li style="background:var(--icom-grey-light);color:var(--icom-ultramarine);padding:24px;min-height:clamp(220px,20vw,280px);display:flex;flex-direction:column;gap:12px">
+          <time style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">March</span><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.3">[DD]</span></time>
+          <h3 style="margin:auto 0 0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.25;text-wrap:pretty"><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.3">[Activity to be announced]</span></h3>
+        </li>
+        <li style="background:var(--icom-grey-light);color:var(--icom-ultramarine);padding:24px;min-height:clamp(220px,20vw,280px);display:flex;flex-direction:column;gap:12px">
+          <time style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">April</span><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.3">[DD]</span></time>
+          <h3 style="margin:auto 0 0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.25;text-wrap:pretty"><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.3">[Activity to be announced]</span></h3>
+        </li>
+        <li style="background:var(--icom-grey-light);color:var(--icom-ultramarine);padding:24px;min-height:clamp(220px,20vw,280px);display:flex;flex-direction:column;gap:12px">
+          <time style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">May</span><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.3">[DD]</span></time>
+          <h3 style="margin:auto 0 0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.25;text-wrap:pretty"><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.3">[Activity to be announced]</span></h3>
+        </li>
+        <li style="background:var(--icom-grey-light);color:var(--icom-ultramarine);padding:24px;min-height:clamp(220px,20vw,280px);display:flex;flex-direction:column;gap:12px">
+          <time style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">June</span><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.3">[DD]</span></time>
+          <h3 style="margin:auto 0 0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.25;text-wrap:pretty"><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.3">[Activity to be announced]</span></h3>
+        </li>
+        <li style="background:var(--icom-grey-light);color:var(--icom-ultramarine);padding:24px;min-height:clamp(220px,20vw,280px);display:flex;flex-direction:column;gap:12px">
+          <time style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">July</span><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.3">[DD]</span></time>
+          <h3 style="margin:auto 0 0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.25;text-wrap:pretty"><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.3">[Activity to be announced]</span></h3>
+        </li>
+        <li style="background:var(--icom-grey-light);color:var(--icom-ultramarine);padding:24px;min-height:clamp(220px,20vw,280px);display:flex;flex-direction:column;gap:12px">
+          <time style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">August</span><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.3">[DD]</span></time>
+          <h3 style="margin:auto 0 0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.25;text-wrap:pretty"><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.3">[Activity to be announced]</span></h3>
+        </li>
+        <li style="background:var(--icom-grey-light);color:var(--icom-ultramarine);padding:24px;min-height:clamp(220px,20vw,280px);display:flex;flex-direction:column;gap:12px">
+          <time style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">September</span><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:16px;font-weight:700;letter-spacing:.02em;line-height:1.3">[DD]</span></time>
+          <h3 style="margin:auto 0 0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.25;text-wrap:pretty"><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:15px;font-weight:700;letter-spacing:.02em;line-height:1.3">[Activity to be announced]</span></h3>
+        </li>
+        <li style="background:var(--icom-orange);color:var(--icom-ultramarine);padding:24px;min-height:clamp(220px,20vw,280px);display:flex;flex-direction:column;gap:12px">
+          <time style="display:flex;flex-direction:column;align-items:flex-start;gap:8px"><span style="font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">October</span><span style="font-size:clamp(56px,5.6vw,88px);font-weight:800;line-height:.85;letter-spacing:-.04em;color:#fff">10</span></time>
+          <h3 style="margin:auto 0 0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.25;text-wrap:pretty">Workshop with Fernando Machado and Creative Festival in Latvia</h3>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="voices" tabindex="-1" data-screen-label="08 In their words" aria-labelledby="voices-title" style="outline:none;background:var(--icom-ultramarine);color:#fff;padding:clamp(88px,11vw,160px) clamp(20px,6vw,112px)">
+    <div style="max-width:1320px;margin:0 auto">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:40px 64px">
+        <h2 id="voices-title" data-reveal="" style="margin:0;font-size:clamp(50px,8.6vw,140px);font-weight:800;line-height:.86;letter-spacing:-.035em;text-transform:uppercase">
+          <span style="display:block">In their</span>
+          <span style="display:block">words</span>
+        </h2>
+        <figure data-reveal="120" style="flex:0 1 460px;margin:0;display:flex;flex-direction:column;gap:18px">
+          <span aria-hidden="true" style="position:relative;display:inline-block;flex:none;width:20px;height:20px"><span style="position:absolute;left:0;right:0;top:8px;height:4px;background:var(--icom-orange)"></span><span style="position:absolute;top:0;bottom:0;left:8px;width:4px;background:var(--icom-orange)"></span></span>
+          <blockquote style="margin:0;font-size:clamp(22px,2vw,30px);font-weight:600;line-height:1.22;text-wrap:balance">“I believe our power is in unity. Together, we’re stronger.”</blockquote>
+          <figcaption style="font-size:16px;line-height:1.4"><strong style="font-weight:800">Levan Lepsveridze</strong><span style="display:block;color:var(--icom-ultramarine-tint)">Founding Member of Creative Council<br></span></figcaption>
+        </figure>
+      </div>
+
+      <div style="margin-top:clamp(56px,7vw,104px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(40px,4vw,56px) clamp(24px,2.6vw,40px)">
+        <article data-reveal="0" aria-labelledby="v1-name" style="display:flex;flex-direction:column">
+          <div style="position:relative;aspect-ratio:16/9;background:#1c1460;overflow:hidden">
+            <div style="position:absolute;inset:0"><img src="assets/db3aa994-0ac0-4209-ad6a-a3580c72d3ad.png" alt="Facundo" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+            <sc-if value="{{ v1.idle }}" hint-placeholder-val="{{ true }}">
+              <button type="button" sc-camel-on-click="{{ v1.play }}" aria-label="Play video: Facundo" style="position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);width:18%;min-width:56px;max-width:88px;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--icom-orange);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms" style-hover="background:var(--icom-orange-deep)">
+                <svg aria-hidden="true" sc-camel-view-box="0 0 24 28" style="display:block;width:34%;height:auto;margin-left:8%;overflow:visible"><path d="M3 3 L21 14 L3 25 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"></path></svg>
+              </button>
+            </sc-if>
+            <sc-if value="{{ v1.embed }}" hint-placeholder-val="{{ false }}">
+              <iframe src="{{ v1.embed }}" title="Facundo — member video" allow="autoplay; fullscreen; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe>
+            </sc-if>
+            <sc-if value="{{ v1.file }}" hint-placeholder-val="{{ false }}">
+              <video src="{{ v1.file }}" controls="{{ true }}" sc-camel-auto-play="{{ true }}" sc-camel-plays-inline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>
+            </sc-if>
+            <sc-if value="{{ v1.empty }}" hint-placeholder-val="{{ false }}">
+              <div role="status" style="position:absolute;inset:0;background:var(--icom-ultramarine-deep);border:1px dashed var(--icom-orange);padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px">
+                <span style="font-size:14px;font-weight:800;letter-spacing:.04em;color:#fff">[PLACEHOLDER: video source]</span>
+                <span style="font-size:15px;line-height:1.4;color:var(--icom-ultramarine-tint);max-width:26em">Add a YouTube, Vimeo or .mp4 link for this card (video1 in Tweaks, or VIDEOS in the code).</span>
+                <button type="button" sc-camel-on-click="{{ v1.stop }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 26px;box-sizing:border-box;border:2px solid oklch(0.48 0.2 281);border-radius:999px;background:transparent;color:#fff;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer;transition:background 160ms" style-hover="background:oklch(0.48 0.2 281)">Close</button>
+              </div>
+            </sc-if>
+          </div>
+          <h3 id="v1-name" style="margin:24px 0 0;font-size:26px;font-weight:800;line-height:1.1">Facundo</h3>
+          <p style="margin:8px 0 0"><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:14px;font-weight:700;letter-spacing:.02em;color:#fff">[AGENCY, COUNTRY]</span></p>
+          <blockquote style="margin:20px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font-size:clamp(19px,1.5vw,22px);font-weight:500;line-height:1.35">“We are getting a lot out of these meetings.”</blockquote>
+        </article>
+
+        <article data-reveal="120" aria-labelledby="v2-name" style="display:flex;flex-direction:column">
+          <div style="position:relative;aspect-ratio:16/9;background:#1c1460;overflow:hidden">
+            <div style="position:absolute;inset:0"><img src="assets/4ef46287-b73c-43b1-875a-3c861e81adb1.png" alt="Michael" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+            <sc-if value="{{ v2.idle }}" hint-placeholder-val="{{ true }}">
+              <button type="button" sc-camel-on-click="{{ v2.play }}" aria-label="Play video: Michael, DNA and Stone" style="position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);width:18%;min-width:56px;max-width:88px;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--icom-orange);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms" style-hover="background:var(--icom-orange-deep)">
+                <svg aria-hidden="true" sc-camel-view-box="0 0 24 28" style="display:block;width:34%;height:auto;margin-left:8%;overflow:visible"><path d="M3 3 L21 14 L3 25 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"></path></svg>
+              </button>
+            </sc-if>
+            <sc-if value="{{ v2.embed }}" hint-placeholder-val="{{ false }}">
+              <iframe src="{{ v2.embed }}" title="Michael, DNA and Stone — member video" allow="autoplay; fullscreen; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe>
+            </sc-if>
+            <sc-if value="{{ v2.file }}" hint-placeholder-val="{{ false }}">
+              <video src="{{ v2.file }}" controls="{{ true }}" sc-camel-auto-play="{{ true }}" sc-camel-plays-inline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>
+            </sc-if>
+            <sc-if value="{{ v2.empty }}" hint-placeholder-val="{{ false }}">
+              <div role="status" style="position:absolute;inset:0;background:var(--icom-ultramarine-deep);border:1px dashed var(--icom-orange);padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px">
+                <span style="font-size:14px;font-weight:800;letter-spacing:.04em;color:#fff">[PLACEHOLDER: video source]</span>
+                <span style="font-size:15px;line-height:1.4;color:var(--icom-ultramarine-tint);max-width:26em">Add a YouTube, Vimeo or .mp4 link for this card (video2 in Tweaks, or VIDEOS in the code).</span>
+                <button type="button" sc-camel-on-click="{{ v2.stop }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 26px;box-sizing:border-box;border:2px solid oklch(0.48 0.2 281);border-radius:999px;background:transparent;color:#fff;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer;transition:background 160ms" style-hover="background:oklch(0.48 0.2 281)">Close</button>
+              </div>
+            </sc-if>
+          </div>
+          <h3 id="v2-name" style="margin:24px 0 0;font-size:26px;font-weight:800;line-height:1.1">Michael</h3>
+          <p style="margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px;color:var(--icom-ultramarine-tint)">DNA and Stone,<span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:14px;font-weight:700;letter-spacing:.02em;color:#fff">[COUNTRY]</span></p>
+          <blockquote style="margin:20px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font-size:clamp(19px,1.5vw,22px);font-weight:500;line-height:1.35">“In the competitive world of advertising, we all just want to help each other succeed.”</blockquote>
+        </article>
+
+        <article data-reveal="240" aria-labelledby="v3-name" style="display:flex;flex-direction:column">
+          <div style="position:relative;aspect-ratio:16/9;background:#1c1460;overflow:hidden">
+            <div style="position:absolute;inset:0"><img src="assets/07159898-ba15-4a17-a083-94dad6fd6934.png" alt="Levan Lepsveridze" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+            <sc-if value="{{ v3.idle }}" hint-placeholder-val="{{ true }}">
+              <button type="button" sc-camel-on-click="{{ v3.play }}" aria-label="Play video: Levan Lepsveridze" style="position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);width:18%;min-width:56px;max-width:88px;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--icom-orange);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms" style-hover="background:var(--icom-orange-deep)">
+                <svg aria-hidden="true" sc-camel-view-box="0 0 24 28" style="display:block;width:34%;height:auto;margin-left:8%;overflow:visible"><path d="M3 3 L21 14 L3 25 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"></path></svg>
+              </button>
+            </sc-if>
+            <sc-if value="{{ v3.embed }}" hint-placeholder-val="{{ false }}">
+              <iframe src="{{ v3.embed }}" title="Levan Lepsveridze — member video" allow="autoplay; fullscreen; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe>
+            </sc-if>
+            <sc-if value="{{ v3.file }}" hint-placeholder-val="{{ false }}">
+              <video src="{{ v3.file }}" controls="{{ true }}" sc-camel-auto-play="{{ true }}" sc-camel-plays-inline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>
+            </sc-if>
+            <sc-if value="{{ v3.empty }}" hint-placeholder-val="{{ false }}">
+              <div role="status" style="position:absolute;inset:0;background:var(--icom-ultramarine-deep);border:1px dashed var(--icom-orange);padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px">
+                <span style="font-size:14px;font-weight:800;letter-spacing:.04em;color:#fff">[PLACEHOLDER: video source]</span>
+                <span style="font-size:15px;line-height:1.4;color:var(--icom-ultramarine-tint);max-width:26em">Add a YouTube, Vimeo or .mp4 link for this card (video3 in Tweaks, or VIDEOS in the code).</span>
+                <button type="button" sc-camel-on-click="{{ v3.stop }}" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 26px;box-sizing:border-box;border:2px solid oklch(0.48 0.2 281);border-radius:999px;background:transparent;color:#fff;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;cursor:pointer;transition:background 160ms" style-hover="background:oklch(0.48 0.2 281)">Close</button>
+              </div>
+            </sc-if>
+          </div>
+          <h3 id="v3-name" style="margin:24px 0 0;font-size:26px;font-weight:800;line-height:1.1">Levan Lepsveridze</h3>
+          <p style="margin:8px 0 0;font-size:16px;color:var(--icom-ultramarine-tint)">Founding Member of Creative Council</p>
+          <blockquote style="margin:20px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font-size:clamp(19px,1.5vw,22px);font-weight:500;line-height:1.35">“I would love to see new members, new energy joining our group.”</blockquote>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" tabindex="-1" data-screen-label="09 Join" aria-labelledby="contact-title" style="outline:none;padding:clamp(96px,12vw,176px) clamp(20px,6vw,112px) clamp(96px,12vw,160px)">
+    <div style="max-width:1320px;margin:0 auto">
+      <h2 id="contact-title" data-reveal="" style="margin:0;font-size:clamp(46px,8.4vw,140px);font-weight:800;line-height:.88;letter-spacing:-.035em;text-transform:uppercase;color:var(--icom-ultramarine)">
+        <span style="display:block">We are stronger together!</span>
+        <span style="display:block;color:var(--icom-orange)">Come, join us!</span>
+      </h2>
+      <p data-reveal="100" style="margin:clamp(24px,3vw,40px) 0 0;font-size:clamp(24px,2.6vw,40px);font-weight:700;letter-spacing:-.01em;color:var(--icom-ultramarine)">Let’s amplify creativity.</p>
+
+      <div style="margin-top:clamp(56px,7vw,104px);padding-top:clamp(32px,4vw,56px);border-top:1px solid var(--icom-grey-light);display:flex;flex-wrap:wrap;gap:56px clamp(40px,6vw,112px)">
+        <address data-reveal="" style="flex:1 1 340px;display:flex;flex-direction:column;align-items:flex-start;gap:24px;font-style:normal;color:var(--icom-ultramarine)">
+          <p style="margin:0;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Contact</p>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <p style="margin:0;font-size:clamp(24px,2.2vw,32px);font-weight:800;line-height:1.1;letter-spacing:-.01em">Levan Lepsveridze</p>
+            <p style="margin:0;font-size:18px;line-height:1.4">Founding Member of Creative Council</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:18px;font-weight:600;line-height:1.4">
+            <a href="mailto:Levan@Lepsver.com" style="color:var(--icom-ultramarine);text-decoration:none;transition:color 160ms" style-hover="color:var(--icom-orange)">Levan@Lepsver.com</a>
+            <a href="tel:+12157157019" style="color:var(--icom-ultramarine);text-decoration:none;transition:color 160ms" style-hover="color:var(--icom-orange)">+1 215 715 7019</a>
+            <a href="https://icomagencies.com" target="_blank" rel="noopener" style="color:var(--icom-ultramarine);text-decoration:none;transition:color 160ms" style-hover="color:var(--icom-orange)">https://icomagencies.com</a>
+          </div>
+        </address>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-screen-label="10 Footer" style="position:relative;overflow:hidden;background:var(--icom-ultramarine);color:#fff;padding:clamp(64px,8vw,112px) clamp(20px,6vw,112px) 0">
+  <img src="assets/ab5f8425-ba2e-4a29-ba5c-9bff4a6cb440.svg" alt="" aria-hidden="true" style="position:absolute;top:6%;right:-6vw;width:clamp(280px,40vw,640px);height:auto;opacity:.07;pointer-events:none">
+  <div style="position:relative;max-width:1320px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 64px">
+      <x-import component-from-global-scope="ICOMDesignSystem_a5bb91.Logo" color="white" height="{{ 48 }}" title="ICOM network" hint-size="129px,48px"></x-import>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <p style="margin:0;font-size:clamp(24px,2.2vw,32px);font-weight:800;color:var(--icom-orange)">Connect to Grow</p>
+        <p style="margin:0;font-size:16px;color:var(--icom-ultramarine-tint)">The network of independent, interdisciplinary marketing agencies</p>
+      </div>
+    </div>
+
+    <sc-if value="{{ showCountries }}" hint-placeholder-val="{{ true }}">
+      <div style="margin-top:clamp(56px,7vw,96px);padding-top:clamp(32px,4vw,48px);border-top:1px solid rgba(255,255,255,.2)">
+        <h2 style="margin:0 0 40px;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff">The ICOM network</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:48px clamp(32px,4vw,64px)">
+          <div style="flex:2 1 400px;display:flex;flex-direction:column;gap:48px">
+            <div>
+              <h3 style="margin:0 0 16px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--icom-ultramarine-tint)">Europe</h3>
+              <ul style="list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,auto);grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;font-size:18px;font-weight:700">
+                <li>Kosovo</li><li>Latvia</li><li>Hungary</li><li>Turkey</li><li>Malta</li><li>Portugal</li>
+                <li>Georgia</li><li>United Kingdom</li><li>Spain</li><li>Germany</li><li>Estonia</li><li>France</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="margin:0 0 16px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--icom-ultramarine-tint)">Latin America and the Caribbean</h3>
+              <ul style="list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-template-rows:repeat(6,auto);grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;font-size:18px;font-weight:700">
+                <li>Paraguay</li><li>Peru</li><li>Chile</li><li>Colombia</li><li>Ecuador</li><li>Uruguay</li>
+                <li>Dominican Republic</li><li>Costa Rica</li><li>Brazil</li><li>Panama</li><li>Mexico</li><li>Argentina</li>
+              </ul>
+            </div>
+          </div>
+          <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:48px">
+            <div>
+              <h3 style="margin:0 0 16px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--icom-ultramarine-tint)">Asia Pacific</h3>
+              <ul style="list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:18px;font-weight:700">
+                <li>Singapore</li><li>Australia</li><li>Philippines</li><li>Republic of Korea</li><li>Japan</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="margin:0 0 16px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--icom-ultramarine-tint)">North America</h3>
+              <ul style="list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:18px;font-weight:700">
+                <li>Puerto Rico</li><li>Canada</li><li>United States of America</li>
+              </ul>
+            </div>
+          </div>
+          <div style="flex:1 1 220px;display:flex;flex-direction:column;gap:48px">
+            <div>
+              <h3 style="margin:0 0 16px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--icom-ultramarine-tint)">Africa</h3>
+              <ul style="list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:18px;font-weight:700">
+                <li>Mauritius</li><li>Ghana</li><li>Kenya</li>
+              </ul>
+            </div>
+            <div>
+              <h3 style="margin:0 0 16px;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--icom-ultramarine-tint)">MENA</h3>
+              <ul style="list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:18px;font-weight:700">
+                <li>United Arab Emirates</li><li>Egypt</li><li>Saudi Arabia</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <div style="margin-top:clamp(56px,7vw,96px);display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px 48px">
+      <ul aria-label="ICOM on social media" style="list-style:none;margin:0 0 clamp(32px,4vw,56px);padding:0;display:flex;gap:8px">
+        <li><a href="#" aria-label="Instagram (placeholder link)" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff" style-hover="color:var(--icom-orange)"><x-import component-from-global-scope="ICOMDesignSystem_a5bb91.Icon" name="instagram" size="{{ 24 }}" hint-size="24px,24px"></x-import></a></li>
+        <li><a href="#" aria-label="Facebook (placeholder link)" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff" style-hover="color:var(--icom-orange)"><x-import component-from-global-scope="ICOMDesignSystem_a5bb91.Icon" name="facebook" size="{{ 24 }}" hint-size="24px,24px"></x-import></a></li>
+        <li><a href="#" aria-label="LinkedIn (placeholder link)" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff" style-hover="color:var(--icom-orange)"><x-import component-from-global-scope="ICOMDesignSystem_a5bb91.Icon" name="linkedin" size="{{ 24 }}" hint-size="24px,24px"></x-import></a></li>
+      </ul>
+      <p style="flex:1 1 260px;margin:0 0 clamp(40px,4.6vw,66px);font-size:15px;color:var(--icom-ultramarine-tint)">© 2026 ICOM, All Rights Reserved</p>
+      <div aria-hidden="true" style="flex:none;margin-left:auto;margin-right:calc(-1 * clamp(20px,6vw,112px) - 40px);width:clamp(260px,28vw,440px);height:clamp(150px,15vw,230px);box-sizing:border-box;padding:24px 40px 0 0;background:var(--icom-orange);border-radius:52% 48% 0 0 / 92% 92% 0 0;display:flex;align-items:center;justify-content:center">
+        <p style="margin:0;font-size:clamp(28px,2.8vw,44px);font-weight:800;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;color:#fff"><span style="display:block">Connect</span><span style="display:block;padding-left:1.1em">to Grow</span></p>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;motion&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;showCountries&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;video1&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://youtu.be/LqaTvSJV9J4?si=I4wihwfQieNCrD1a&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Video sources&quot;},&quot;video2&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Video sources&quot;},&quot;video3&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Video sources&quot;},&quot;email&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Contact&quot;}}">
+// ── VIDEO SOURCES ─────────────────────────────────────────────
+// Paste a YouTube, Vimeo or .mp4 URL per card (or set video1–video3 in the Tweaks panel).
+// The poster placeholder shows until a card is played. Only one video plays at a time.
+const VIDEOS = [
+  'https://youtu.be/LqaTvSJV9J4', // Card 1 — Facundo
+  '', // Card 2 — Michael, DNA and Stone
+  '', // Card 3 — Levan Lepsveridze
+];
+// ── CONTACT EMAIL ─────────────────────────────────────────────
+const CONTACT_EMAIL = ''; // [PLACEHOLDER EMAIL] — used by the "Get in touch" mailto button
+// ── BENEFIT HOVER PHOTOS: images live in the template (search “bO1”–“bO6”) so publishing bundles them.
+const SECTIONS = ['about', 'benefits', 'voices', 'contact'];
+const EASE = 'cubic-bezier(.2,0,0,1)';
+
+class Component extends DCLogic {
+  state = { active: null, playing: null, sent: false, wide: true, menu: false, bHover: null };
+  followRef = React.createRef();
+
+  bEnter(i, e) {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (this.state.bHover !== i) this.setState({ bHover: i });
+    this.bMove(e);
+  }
+  bMove = (e) => {
+    if (this.state.bHover == null) return;
+    this.ft = { x: e.clientX, y: e.clientY };
+    if (!this.fp) this.fp = { ...this.ft };
+    if (!this.fRaf) this.fRaf = requestAnimationFrame(this.fTick);
+  };
+  fTick = () => {
+    this.fRaf = 0;
+    const el = this.followRef.current;
+    if (!el || !this.ft || !this.fp) return;
+    const k = (this.rm && this.rm.matches) || this.props.motion === false ? 1 : 0.18;
+    const dx = this.ft.x - this.fp.x, dy = this.ft.y - this.fp.y;
+    this.fp.x += dx * k; this.fp.y += dy * k;
+    const w = el.offsetWidth, hh = el.offsetHeight, gap = 32;
+    let x = this.fp.x + gap;
+    if (x + w > window.innerWidth - 16) x = this.fp.x - gap - w;
+    const y = Math.min(Math.max(this.fp.y - hh / 2, 16), window.innerHeight - hh - 16);
+    el.style.transform = `translate3d(${x}px,${y}px,0)`;
+    if (Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4) this.fRaf = requestAnimationFrame(this.fTick);
+  };
+  bLeave = () => {
+    this.setState({ bHover: null });
+    this.fp = null;
+  };
+
+  componentDidMount() {
+    this.rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.mq = window.matchMedia('(min-width: 1000px)');
+    this.onMq = () => this.setState({ wide: this.mq.matches, menu: false });
+    this.mq.addEventListener('change', this.onMq);
+    this.onMq();
+    this.onScroll = () => {
+      if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.tick(); });
+    };
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    window.addEventListener('resize', this.onScroll);
+    window.addEventListener('keydown', this.onKey);
+    this.boot = setTimeout(() => { this.initMotion(); this.tick(); }, 80);
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this.boot);
+    cancelAnimationFrame(this.fRaf);
+    this.mq.removeEventListener('change', this.onMq);
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('resize', this.onScroll);
+    window.removeEventListener('keydown', this.onKey);
+    cancelAnimationFrame(this.raf);
+    cancelAnimationFrame(this.countRaf);
+    if (this.io) this.io.disconnect();
+  }
+
+  componentDidUpdate(prev) {
+    if (prev.motion !== this.props.motion) { this.resetMotion(); this.initMotion(); this.tick(); }
+  }
+
+  motionOn() { return (this.props.motion ?? true) && !(this.rm && this.rm.matches); }
+
+  resetMotion() {
+    if (this.io) this.io.disconnect();
+    cancelAnimationFrame(this.countRaf);
+    document.querySelectorAll('[data-reveal]').forEach((el) => { el.style.opacity = ''; el.style.transform = ''; el.style.transition = ''; });
+    document.querySelectorAll('[data-parallax]').forEach((el) => { el.style.transform = ''; });
+    const c = document.querySelector('[data-count]');
+    if (c && c.firstChild) c.firstChild.nodeValue = c.getAttribute('data-count');
+  }
+
+  initMotion() {
+    if (!this.motionOn()) return;
+    const vh = window.innerHeight;
+    this.io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      this.io.unobserve(el);
+      if (el.hasAttribute('data-count')) { this.countUp(el); return; }
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    }), { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => {
+      if (el.getBoundingClientRect().top < vh * 0.9) return;
+      const d = parseInt(el.getAttribute('data-reveal'), 10) || 0;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(32px)';
+      el.style.transition = `opacity 800ms ${EASE} ${d}ms, transform 800ms ${EASE} ${d}ms`;
+      this.io.observe(el);
+    });
+    const c = document.querySelector('[data-count]');
+    if (c) this.io.observe(c);
+  }
+
+  countUp(el) {
+    const node = el.firstChild;
+    if (!node) return;
+    const end = parseInt(el.getAttribute('data-count'), 10);
+    const t0 = performance.now();
+    const dur = 1500;
+    node.nodeValue = '0';
+    const step = (t) => {
+      const p = Math.min(1, (t - t0) / dur);
+      node.nodeValue = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) this.countRaf = requestAnimationFrame(step);
+    };
+    this.countRaf = requestAnimationFrame(step);
+  }
+
+  tick() {
+    const vh = window.innerHeight;
+    if (this.motionOn()) {
+      document.querySelectorAll('[data-parallax]').forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const speed = parseFloat(el.getAttribute('data-parallax')) || 0.1;
+        const max = parseFloat(el.getAttribute('data-max')) || Math.max(0, (el.offsetHeight - r.height) / 2);
+        const delta = r.top + r.height / 2 - vh / 2;
+        const y = Math.max(-max, Math.min(max, -delta * speed));
+        const rot = el.hasAttribute('data-rotate') ? ` rotate(${(-delta * 0.018).toFixed(2)}deg)` : '';
+        el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)${rot}`;
+      });
+    }
+    let active = null;
+    for (const id of SECTIONS) {
+      const s = document.getElementById(id);
+      if (s && s.getBoundingClientRect().top <= 160) active = id;
+    }
+    if (window.scrollY + vh >= document.documentElement.scrollHeight - 4) active = 'contact';
+    if (active !== this.state.active) this.setState({ active });
+  }
+
+  go(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top, behavior: this.motionOn() ? 'smooth' : 'auto' });
+    el.focus({ preventScroll: true });
+    this.setState({ menu: false });
+  }
+
+  parse(src) {
+    if (!src) return {};
+    const yt = src.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+    if (yt) return { embed: `https://www.youtube.com/embed/${yt[1]}?autoplay=1&rel=0` };
+    const vm = src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (vm) return { embed: `https://player.vimeo.com/video/${vm[1]}?autoplay=1` };
+    return { file: src };
+  }
+
+  card(i) {
+    const playing = this.state.playing === i;
+    const raw = String(this.props['video' + (i + 1)] || VIDEOS[i] || '').trim();
+    const p = playing ? this.parse(raw) : {};
+    return {
+      idle: !playing,
+      play: () => this.setState({ playing: i }),
+      stop: () => this.setState({ playing: null }),
+      embed: p.embed || '',
+      file: p.file || '',
+      empty: playing && !p.embed && !p.file,
+    };
+  }
+
+  renderVals() {
+    const a = this.state.active;
+    const ul = {};
+    const cur = {};
+    SECTIONS.forEach((id) => {
+      ul[id] = a === id ? 'var(--icom-orange)' : 'transparent';
+      cur[id] = a === id ? 'location' : 'false';
+    });
+    return {
+      wide: this.state.wide,
+      compact: !this.state.wide,
+      menuOpen: !this.state.wide && this.state.menu,
+      menuIcon: this.state.menu ? 'x' : 'menu',
+      menuLabel: this.state.menu ? 'Close menu' : 'Open menu',
+      menuExpanded: this.state.menu ? 'true' : 'false',
+      toggleMenu: () => this.setState((s) => ({ menu: !s.menu })),
+      closeMenu: () => this.setState({ menu: false }),
+      ul,
+      cur,
+      toContact: () => this.go('contact'),
+      toVoices: () => this.go('voices'),
+      bIn1: (e) => this.bEnter(0, e),
+      bIn2: (e) => this.bEnter(1, e),
+      bIn3: (e) => this.bEnter(2, e),
+      bIn4: (e) => this.bEnter(3, e),
+      bIn5: (e) => this.bEnter(4, e),
+      bIn6: (e) => this.bEnter(5, e),
+      bMove: this.bMove,
+      bOut: this.bLeave,
+      followRef: this.followRef,
+      bOpacity: this.state.bHover == null ? 0 : 1,
+      bO1: this.state.bHover === 0 ? 1 : 0,
+      bO2: this.state.bHover === 1 ? 1 : 0,
+      bO3: this.state.bHover === 2 ? 1 : 0,
+      bO4: this.state.bHover === 3 ? 1 : 0,
+      bO5: this.state.bHover === 4 ? 1 : 0,
+      bO6: this.state.bHover === 5 ? 1 : 0,
+      v1: this.card(0),
+      v2: this.card(1),
+      v3: this.card(2),
+      mailto: () => {
+        const to = (this.props.email || CONTACT_EMAIL || '').trim();
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent('ICOM Creative Council')}`;
+      },
+      showForm: this.props.showForm ?? true,
+      showCountries: this.props.showCountries ?? true,
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      onSubmit: (e) => {
+        e.preventDefault();
+        // BACKEND: not wired. Send new FormData(e.currentTarget) to your form service / CRM here.
+        this.setState({ sent: true });
+      },
+      resetForm: () => this.setState({ sent: false }),
+    };
+  }
+}
+</script>
+
+
+</body></html>
