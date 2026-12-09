@@ -2,8 +2,8 @@
 <html><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"assets/032e424b-f806-4ed4-b11f-b3f00d565dcd.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"assets/dddc01a4-4622-4430-a0bb-0d5ca3bf694e.js"};</script>
-<script src="assets/5a08da25-de55-4bae-a123-09ba557d24c4.js"></script>
+<script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"js/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"js/react-dom.production.min.js"};</script>
+<script src="js/dc-runtime.js"></script>
 </head>
 <body>
 
@@ -11,10 +11,10 @@
 <helmet>
   <title>ICOM Creative Council — Connect to Grow</title>
   <style>/* Albert Sans — ICOM's brand typeface (Google Fonts, OFL). Variable 100–900, roman + italic. Fallback per guidelines: Arial. */
-@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/e354d402-65b6-4edd-9f53-fdeeda535b77.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/26aeb453-6514-444c-82d2-61f7a0499da1.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("assets/a93188ed-ab5d-48e5-8ded-d712d0874b45.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("assets/1bf75c09-3764-4e45-af72-f699be97a029.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/albert-sans-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/albert-sans-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("fonts/albert-sans-italic-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("fonts/albert-sans-italic-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 </style>
   <style>/* ICOM colour tokens. Base values are verbatim from Brand Guidelines (29-05-2025), p.7.
    Values marked "derived" are not in the guidelines — they are computed from brand colours for UI states. */
@@ -167,10 +167,10 @@ a:hover{color:var(--text-link-hover)}
 </style>
   <style>/**/
 /* Albert Sans — ICOM's brand typeface (Google Fonts, OFL). Variable 100–900, roman + italic. Fallback per guidelines: Arial. */
-@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/e354d402-65b6-4edd-9f53-fdeeda535b77.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("assets/26aeb453-6514-444c-82d2-61f7a0499da1.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("assets/a93188ed-ab5d-48e5-8ded-d712d0874b45.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("assets/1bf75c09-3764-4e45-af72-f699be97a029.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/albert-sans-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Albert Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/albert-sans-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("fonts/albert-sans-italic-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Albert Sans";font-style:italic;font-weight:100 900;font-display:swap;src:url("fonts/albert-sans-italic-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /**/
 /**/
@@ -331,8 +331,8 @@ a:hover{color:var(--text-link-hover)}
 
 /**/
 </style>
-  <script src="assets/d62683d1-b18b-4650-aa49-5ca3565a7009.js"></script>
-  <script src="assets/0d0b317f-dc01-4d20-9577-01b26c8e014c.js"></script>
+  <script src="js/icom-design-system.js"></script>
+  <script src="js/image-slot.js"></script>
   <style>
     html{scroll-behavior:smooth}
     body{margin:0;background:#fff;overflow-x:clip}
@@ -363,20 +363,20 @@ a:hover{color:var(--text-link-hover)}
   <section id="top" data-screen-label="01 Hero" aria-labelledby="hero-title" style="background:#fff;color:var(--icom-ultramarine)">
     <div style="max-width:1320px;margin:0 auto;padding:clamp(48px,7vw,104px) clamp(20px,6vw,112px) clamp(36px,4.4vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 40px">
       <h1 id="hero-title" style="margin:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(16px,2.6vw,40px)">
-        <img src="assets/ea6ba683-9033-4f93-bf14-0271f5997fe7.svg" alt="ICOM network" style="display:block;height:clamp(64px,11vw,168px);width:auto">
+        <img src="img/icom-network-logo.svg" alt="ICOM network" style="display:block;height:clamp(64px,11vw,168px);width:auto">
         <span aria-hidden="true" style="width:2px;align-self:stretch;min-height:clamp(52px,9vw,136px);background:var(--icom-ultramarine)"></span>
         <span style="font-weight:800;font-size:clamp(27px,4.6vw,70px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase"><span style="display:block">Creative</span><span style="display:block">Council</span></span>
       </h1>
     </div>
     <div style="position:relative;width:100%;aspect-ratio:2/1;min-height:320px;overflow:hidden;background:#111">
       <div data-parallax="0.08" style="position:absolute;left:0;right:0;top:-6%;height:112%;will-change:transform">
-        <img src="assets/e6a19d7e-cb94-405d-b832-3cbda96c5e32.jpg" alt="Members of the ICOM Creative Council standing together on a lawn, smiling at the camera" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 80%">
+        <img src="img/hero-group.jpg" srcset="img/hero-group-1200.jpg 1200w, img/hero-group.jpg 2200w" sizes="100vw" fetchpriority="high" width="2200" height="1467" alt="Members of the ICOM Creative Council standing together on a lawn, smiling at the camera" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center 80%">
       </div>
     </div>
   </section>
 
   <section id="about" tabindex="-1" data-screen-label="02 About" aria-labelledby="about-title" style="position:relative;outline:none;padding:clamp(96px,12vw,176px) clamp(20px,6vw,112px) clamp(80px,10vw,144px)">
-    <img src="assets/ae44e162-3e67-4794-8e03-bc6e6b056a8a.svg" alt="" aria-hidden="true" style="position:absolute;top:clamp(40px,6vw,96px);right:clamp(20px,6vw,112px);width:clamp(64px,8vw,120px);height:auto">
+    <img src="img/icom-mark.svg" alt="" aria-hidden="true" style="position:absolute;top:clamp(40px,6vw,96px);right:clamp(20px,6vw,112px);width:clamp(64px,8vw,120px);height:auto">
     <div style="max-width:1320px;margin:0 auto">
       <h2 id="about-title" data-reveal="" style="margin:0;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--icom-ultramarine)">
         <span aria-hidden="true" style="position: relative; display: inline-block; flex: 0 0 auto; width: 20px; height: 20px;"><span style="position: absolute; left: 0px; right: 0px; top: 8px; height: 4px; background: var(--icom-orange);"></span><span style="position: absolute; top: 0px; bottom: 0px; left: 8px; width: 4px; background: var(--icom-orange);"></span></span>ICOM Creative Council</h2>
@@ -397,7 +397,7 @@ a:hover{color:var(--text-link-hover)}
   </section>
 
   <section id="benefits" tabindex="-1" data-screen-label="05 Benefits" aria-labelledby="benefits-title" style="position:relative;outline:none;padding:clamp(80px,10vw,144px) clamp(20px,6vw,112px) clamp(96px,12vw,160px)">
-    <img src="assets/ae44e162-3e67-4794-8e03-bc6e6b056a8a.svg" alt="" aria-hidden="true" style="position:absolute;top:clamp(80px,10vw,144px);right:clamp(20px,6vw,112px);width:clamp(64px,8vw,120px);height:auto">
+    <img src="img/icom-mark.svg" alt="" aria-hidden="true" style="position:absolute;top:clamp(80px,10vw,144px);right:clamp(20px,6vw,112px);width:clamp(64px,8vw,120px);height:auto">
     <div style="max-width:1320px;margin:0 auto">
       <h2 id="benefits-title" data-reveal="" style="margin:0;font-size:clamp(50px,8.6vw,140px);font-weight:800;line-height:.86;letter-spacing:-.035em;text-transform:uppercase;color:var(--icom-ultramarine)">
         <span style="display:block">Member</span>
@@ -448,12 +448,12 @@ a:hover{color:var(--text-link-hover)}
       </ol>
     </div>
     <div ref="{{ followRef }}" aria-hidden="true" style="position:fixed;left:0;top:0;z-index:40;width:clamp(220px,22vw,340px);aspect-ratio:4/5;pointer-events:none;overflow:hidden;background:var(--icom-ultramarine);opacity:{{ bOpacity }};transform:translate3d(-9999px,0,0);transition:opacity 180ms cubic-bezier(.2,0,0,1)">
-      <div style="position:absolute;inset:0;opacity:{{ bO1 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="assets/ecfc1ccb-a013-4b9e-acbe-af476c22ee88.jpg" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+      <div style="position:absolute;inset:0;opacity:{{ bO1 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="img/benefit-1.jpg" loading="lazy" decoding="async" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
       <div style="position:absolute;inset:0;opacity:{{ bO2 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px"><span style="padding:4px 10px;border:1px dashed var(--icom-orange);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em">[Photo 02]</span></div></div>
-      <div style="position:absolute;inset:0;opacity:{{ bO3 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="assets/1f7263bc-faca-443c-9369-63709fe0156d.png" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+      <div style="position:absolute;inset:0;opacity:{{ bO3 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="img/benefit-3.jpg" loading="lazy" decoding="async" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
       <div style="position:absolute;inset:0;opacity:{{ bO4 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px"><span style="padding:4px 10px;border:1px dashed var(--icom-orange);color:#fff;font-size:15px;font-weight:700;letter-spacing:.02em">[Photo 04]</span></div></div>
-      <div style="position:absolute;inset:0;opacity:{{ bO5 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="assets/f3069ca7-24ee-4a8c-9ef1-2fc1c65481a0.png" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
-      <div style="position:absolute;inset:0;opacity:{{ bO6 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="assets/0398199d-114b-4f6a-aacf-ff2009f1a4e4.png" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+      <div style="position:absolute;inset:0;opacity:{{ bO5 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="img/benefit-5.jpg" loading="lazy" decoding="async" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+      <div style="position:absolute;inset:0;opacity:{{ bO6 }};transition:opacity 180ms cubic-bezier(.2,0,0,1)"><img src="img/benefit-6.jpg" loading="lazy" decoding="async" alt="" style="display:block;width:100%;height:100%;object-fit:cover"></div>
     </div>
   </section>
 
@@ -522,7 +522,7 @@ a:hover{color:var(--text-link-hover)}
       <div style="margin-top:clamp(56px,7vw,104px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(40px,4vw,56px) clamp(24px,2.6vw,40px)">
         <article data-reveal="0" aria-labelledby="v1-name" style="display:flex;flex-direction:column">
           <div style="position:relative;aspect-ratio:16/9;background:#1c1460;overflow:hidden">
-            <div style="position:absolute;inset:0"><img src="assets/db3aa994-0ac0-4209-ad6a-a3580c72d3ad.png" alt="Facundo" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+            <div style="position:absolute;inset:0"><img src="img/poster-facundo.jpg" loading="lazy" decoding="async" alt="Facundo" style="display:block;width:100%;height:100%;object-fit:cover"></div>
             <sc-if value="{{ v1.idle }}" hint-placeholder-val="{{ true }}">
               <button type="button" sc-camel-on-click="{{ v1.play }}" aria-label="Play video: Facundo" style="position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);width:18%;min-width:56px;max-width:88px;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--icom-orange);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms" style-hover="background:var(--icom-orange-deep)">
                 <svg aria-hidden="true" sc-camel-view-box="0 0 24 28" style="display:block;width:34%;height:auto;margin-left:8%;overflow:visible"><path d="M3 3 L21 14 L3 25 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"></path></svg>
@@ -549,7 +549,7 @@ a:hover{color:var(--text-link-hover)}
 
         <article data-reveal="120" aria-labelledby="v2-name" style="display:flex;flex-direction:column">
           <div style="position:relative;aspect-ratio:16/9;background:#1c1460;overflow:hidden">
-            <div style="position:absolute;inset:0"><img src="assets/4ef46287-b73c-43b1-875a-3c861e81adb1.png" alt="Michael" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+            <div style="position:absolute;inset:0"><img src="img/poster-michael.jpg" loading="lazy" decoding="async" alt="Michael" style="display:block;width:100%;height:100%;object-fit:cover"></div>
             <sc-if value="{{ v2.idle }}" hint-placeholder-val="{{ true }}">
               <button type="button" sc-camel-on-click="{{ v2.play }}" aria-label="Play video: Michael, DNA and Stone" style="position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);width:18%;min-width:56px;max-width:88px;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--icom-orange);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms" style-hover="background:var(--icom-orange-deep)">
                 <svg aria-hidden="true" sc-camel-view-box="0 0 24 28" style="display:block;width:34%;height:auto;margin-left:8%;overflow:visible"><path d="M3 3 L21 14 L3 25 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"></path></svg>
@@ -576,7 +576,7 @@ a:hover{color:var(--text-link-hover)}
 
         <article data-reveal="240" aria-labelledby="v3-name" style="display:flex;flex-direction:column">
           <div style="position:relative;aspect-ratio:16/9;background:#1c1460;overflow:hidden">
-            <div style="position:absolute;inset:0"><img src="assets/07159898-ba15-4a17-a083-94dad6fd6934.png" alt="Levan Lepsveridze" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+            <div style="position:absolute;inset:0"><img src="img/poster-levan.jpg" loading="lazy" decoding="async" alt="Levan Lepsveridze" style="display:block;width:100%;height:100%;object-fit:cover"></div>
             <sc-if value="{{ v3.idle }}" hint-placeholder-val="{{ true }}">
               <button type="button" sc-camel-on-click="{{ v3.play }}" aria-label="Play video: Levan Lepsveridze" style="position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);width:18%;min-width:56px;max-width:88px;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--icom-orange);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms" style-hover="background:var(--icom-orange-deep)">
                 <svg aria-hidden="true" sc-camel-view-box="0 0 24 28" style="display:block;width:34%;height:auto;margin-left:8%;overflow:visible"><path d="M3 3 L21 14 L3 25 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"></path></svg>
@@ -631,7 +631,7 @@ a:hover{color:var(--text-link-hover)}
 </main>
 
 <footer data-screen-label="10 Footer" style="position:relative;overflow:hidden;background:var(--icom-ultramarine);color:#fff;padding:clamp(64px,8vw,112px) clamp(20px,6vw,112px) 0">
-  <img src="assets/ab5f8425-ba2e-4a29-ba5c-9bff4a6cb440.svg" alt="" aria-hidden="true" style="position:absolute;top:6%;right:-6vw;width:clamp(280px,40vw,640px);height:auto;opacity:.07;pointer-events:none">
+  <img src="img/icom-mark-footer.svg" alt="" aria-hidden="true" style="position:absolute;top:6%;right:-6vw;width:clamp(280px,40vw,640px);height:auto;opacity:.07;pointer-events:none">
   <div style="position:relative;max-width:1320px;margin:0 auto">
     <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:32px 64px">
       <x-import component-from-global-scope="ICOMDesignSystem_a5bb91.Logo" color="white" height="{{ 48 }}" title="ICOM network" hint-size="129px,48px"></x-import>
