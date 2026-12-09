@@ -358,6 +358,20 @@ a:hover{color:var(--text-link-hover)}
     a:hover{color:var(--icom-orange)}
     :focus-visible{outline:2px solid var(--icom-orange);outline-offset:3px}
     @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+    /* Polish pass — overrides for the inline styles from the Claude Design export */
+    #contact-title > span{text-wrap:balance}
+    @media (max-width: 600px){
+      /* Hero: keep "logo | Creative Council" on one line, scaled to the screen */
+      #hero-title{flex-wrap:nowrap!important;gap:3.6vw!important}
+      #hero-title > img{height:15vw!important}
+      #hero-title > span[aria-hidden]{min-height:13vw!important}
+      #hero-title > span:last-child{font-size:7.4vw!important}
+      /* Agenda: compact rows instead of tall tiles */
+      #agenda ol > li{min-height:0!important;flex-direction:row!important;align-items:center;gap:20px!important;padding:18px 20px!important}
+      #agenda ol > li > time{flex:0 0 92px}
+      #agenda ol > li > time > span:last-child{font-size:44px!important}
+      #agenda ol > li > h3{margin:0!important;font-size:17px!important}
+    }
   </style>
 </helmet>
 <!--
