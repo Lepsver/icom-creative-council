@@ -381,8 +381,8 @@ a:hover{color:var(--text-link-hover)}
   1. Group photo ............ <image-slot id="group-photo">  (drop the file onto the slot, or set its src attribute)
   2. Video posters .......... <image-slot id="video-poster-1|2|3">
   3. Video sources .......... VIDEOS list at the top of the logic class, or video1–video3 in the Tweaks panel (YouTube, Vimeo or .mp4 URL)
-  4. Card 1 ................. Facundo — [AGENCY, COUNTRY]
-  5. Card 2 ................. Michael, DNA and Stone — [COUNTRY]
+  4. Card 1 ................. Facundo Paglia — done
+  5. Card 2 ................. Michael, DNA and Stone — done
   6. Card 3 ................. [MEMBER NAME], [AGENCY, COUNTRY], [PULL-QUOTE]
   7. Contact details ........ contact name(s), email, website / ICOM link, LinkedIn (section #contact)
   8. Contact email (mailto) . CONTACT_EMAIL in the logic class, or email in the Tweaks panel
@@ -556,14 +556,14 @@ a:hover{color:var(--text-link-hover)}
       <div style="margin-top:clamp(56px,7vw,104px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(40px,4vw,56px) clamp(24px,2.6vw,40px)">
         <article data-reveal="0" aria-labelledby="v1-name" style="display:flex;flex-direction:column">
           <div style="position:relative;aspect-ratio:16/9;background:#1c1460;overflow:hidden">
-            <div style="position:absolute;inset:0"><img src="img/poster-facundo.jpg" loading="lazy" decoding="async" alt="Facundo" style="display:block;width:100%;height:100%;object-fit:cover"></div>
+            <div style="position:absolute;inset:0"><img src="img/poster-facundo.jpg" loading="lazy" decoding="async" alt="Facundo Paglia" style="display:block;width:100%;height:100%;object-fit:cover"></div>
             <sc-if value="{{ v1.idle }}" hint-placeholder-val="{{ true }}">
-              <button type="button" sc-camel-on-click="{{ v1.play }}" aria-label="Play video: Facundo" style="position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);width:18%;min-width:56px;max-width:88px;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--icom-orange);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms" style-hover="background:var(--icom-orange-deep)">
+              <button type="button" sc-camel-on-click="{{ v1.play }}" aria-label="Play video: Facundo Paglia" style="position:absolute;right:clamp(14px,1.6vw,24px);bottom:clamp(14px,1.6vw,24px);width:18%;min-width:56px;max-width:88px;aspect-ratio:1;border-radius:50%;border:0;padding:0;background:var(--icom-orange);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background 140ms" style-hover="background:var(--icom-orange-deep)">
                 <svg aria-hidden="true" sc-camel-view-box="0 0 24 28" style="display:block;width:34%;height:auto;margin-left:8%;overflow:visible"><path d="M3 3 L21 14 L3 25 Z" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"></path></svg>
               </button>
             </sc-if>
             <sc-if value="{{ v1.embed }}" hint-placeholder-val="{{ false }}">
-              <iframe src="{{ v1.embed }}" title="Facundo — member video" allow="autoplay; fullscreen; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe>
+              <iframe src="{{ v1.embed }}" title="Facundo Paglia — member video" allow="autoplay; fullscreen; picture-in-picture" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe>
             </sc-if>
             <sc-if value="{{ v1.file }}" hint-placeholder-val="{{ false }}">
               <video src="{{ v1.file }}" controls="{{ true }}" sc-camel-auto-play="{{ true }}" sc-camel-plays-inline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>
@@ -576,8 +576,8 @@ a:hover{color:var(--text-link-hover)}
               </div>
             </sc-if>
           </div>
-          <h3 id="v1-name" style="margin:24px 0 0;font-size:26px;font-weight:800;line-height:1.1">Facundo</h3>
-          <p style="margin:8px 0 0"><span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:14px;font-weight:700;letter-spacing:.02em;color:#fff">[AGENCY, COUNTRY]</span></p>
+          <h3 id="v1-name" style="margin:24px 0 0;font-size:26px;font-weight:800;line-height:1.1">Facundo Paglia</h3>
+          <p style="margin:8px 0 0;font-size:16px;color:var(--icom-ultramarine-tint)">Chief Creative Officer at Lopito, Ileana &amp; Howie, Puerto Rico</p>
           <blockquote style="margin:20px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font-size:clamp(19px,1.5vw,22px);font-weight:500;line-height:1.35">“We are getting a lot out of these meetings.”</blockquote>
         </article>
 
@@ -604,7 +604,7 @@ a:hover{color:var(--text-link-hover)}
             </sc-if>
           </div>
           <h3 id="v2-name" style="margin:24px 0 0;font-size:26px;font-weight:800;line-height:1.1">Michael</h3>
-          <p style="margin:8px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:16px;color:var(--icom-ultramarine-tint)">DNA and Stone,<span style="display:inline-block;padding:3px 8px;border:1px dashed var(--icom-orange);font-size:14px;font-weight:700;letter-spacing:.02em;color:#fff">[COUNTRY]</span></p>
+          <p style="margin:8px 0 0;font-size:16px;color:var(--icom-ultramarine-tint)">DNA and Stone, US</p>
           <blockquote style="margin:20px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);font-size:clamp(19px,1.5vw,22px);font-weight:500;line-height:1.35">“In the competitive world of advertising, we all just want to help each other succeed.”</blockquote>
         </article>
 
@@ -747,7 +747,7 @@ a:hover{color:var(--text-link-hover)}
 // Paste a YouTube, Vimeo or .mp4 URL per card (or set video1–video3 in the Tweaks panel).
 // The poster placeholder shows until a card is played. Only one video plays at a time.
 const VIDEOS = [
-  'https://youtu.be/LqaTvSJV9J4', // Card 1 — Facundo
+  'https://youtu.be/LqaTvSJV9J4', // Card 1 — Facundo Paglia
   '', // Card 2 — Michael, DNA and Stone
   '', // Card 3 — Levan Lepsveridze
 ];
